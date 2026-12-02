@@ -1,68 +1,83 @@
-.techskill__container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
 }
 
-.techskill__container > div {
-    background: var(--color-bg-variant);
-    padding: 2.4rem 5rem;
-    border-radius: 2rem;
-    border: 1px solid transparent;
-    transition: var(--transition);
+.skills__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
-.techskill__container > div:hover {
-    background: transparent;
-    border-color: var(--color-primary-variant);
-    cursor: default;
+.skills__card:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
 }
 
-.techskill__container > div h3 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: var(--color-primary);
+.skills__card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.techskill__content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 2rem;
+.skills__card-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  flex-shrink: 0;
 }
 
-.techskill__details {
-    display: flex;
-    gap: 1rem;
+.skills__card-header h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--color-white);
 }
 
-.techskill__details-icon {
-    margin-top: 6px;
-    color: var(--color-primary);
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
-@media screen and (max-width: 1024px){
-    .techskill__container {
-        grid-template-columns: 1fr;
-    }
-
-    .techskill__container > div {
-        width: 80%;
-        margin: 0 auto;
-        padding: 2rem;
-    }
-
-    .techskill__content p {
-        padding: 1rem;
-    }
+.skills__item {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), color var(--transition);
 }
-  
-@media screen and (max-width: 600px){
-    .techskill__container {
-        gap: 1rem;
-    }
 
-    .techskill__container > div {
-        width: 100%;
-        padding: 2rem 1rem;
-    }
+.skills__card:hover .skills__item {
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+@media screen and (max-width: 1024px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__card {
+    padding: 1.25rem;
+  }
 }

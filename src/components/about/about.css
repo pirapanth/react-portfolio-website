@@ -1,102 +1,116 @@
-.about__container {
-    display: grid;
-    grid-template-columns: 35% 50%;
-    gap: 15%;
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: 3.5rem;
+  align-items: start;
 }
 
-.about__me {
-    width: 100%;
-    aspect-ratio: 1/1;
-    border-radius: 2rem;
-    background: linear-gradient(45deg, transparent, var(--color-primary), transparent);
-    display: grid;
-    place-items: center;
+.about__photo-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 0.5rem;
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.35), rgba(129, 140, 248, 0.12));
+  box-shadow: var(--shadow-md);
 }
 
-.about__me-image {
-    border-radius: 2rem;
-    overflow: hidden;
-    transform: rotate(10deg);
-    transition: var(--transition);
+.about__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius-lg) - 0.25rem);
+  object-fit: cover;
+  object-position: center top;
 }
 
-.about__me-image:hover {
-    transform: rotate(0);
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-.about__cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+.about__summary {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--color-text);
 }
 
-.about__card {
-    background: var(--color-bg-variant);
-    border: 1px solid transparent;
-    border-radius: 1rem;
-    padding: 2rem;
-    text-align: center;
-    transition: var(--transition);
+.about__subheading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
 }
 
-.about__card:hover {
-    background: transparent;
-    border-color: var(--color-primary-variant);
-    cursor: default;
+.about__edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
 }
 
-.about__icon {
-    color: var(--color-primary);
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+.about__edu-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  transition: border-color var(--transition), transform var(--transition);
 }
 
-.about__card h5 {
-    font-size: 1rem;
+.about__edu-card:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-2px);
 }
 
-.about__card small {
-    font-size: 0.9rem;
-    color: var(--color-light);
+.about__edu-period {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--color-primary);
+  margin-bottom: 0.45rem;
 }
 
-.about__content p {
-    margin: 2rem 0 2.6rem;
-    color: var(--color-light);
+.about__edu-card h4 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
 }
 
-@media screen and (max-width: 1024px){
-    .about__container {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .about__me {
-        width: 50%;
-        margin: 2rem auto 4rem; 
-    }
-
-    .about__content p {
-        margin: 1rem 0 1.5rem;
-    }
+.about__edu-card p {
+  font-size: 0.88rem;
+  color: var(--color-muted);
 }
-  
-@media screen and (max-width: 600px){
-    .about__me {
-        width: 65%;
-        margin: 0rem auto 3rem; 
-    }
 
-    .about__cards {
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-    }
+.about__pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
 
-    .about__content {
-        text-align: center;
-    }
+.about__pill {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+}
 
-    .about__content p {
-        margin: 1.5rem 0;
-    }
+@media screen and (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .about__media {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .about__edu-grid {
+    grid-template-columns: 1fr;
+  }
 }

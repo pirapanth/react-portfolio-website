@@ -1,38 +1,68 @@
 import React from 'react';
 import { BsLinkedin } from 'react-icons/bs';
-import { FaGithub } from 'react-icons/fa';
-import { FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaEnvelope } from 'react-icons/fa';
+import { PROFILE } from '../../data/portfolioData';
 import './footer.css';
 
 const Footer = () => {
-  
-  let getYear = () => {
-    let currentYear = new Date().getFullYear();
-    return currentYear;
-  };
-  
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer>
-      <a href="#home" className="footer__logo">Baskaran Pirapanth</a>
-      <ul className="permalinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#techskill">Tech Skills</a></li>
-        <li><a href="#softskill">Soft Skills</a></li>
-        <li><a href="#project">project</a></li>
-        <li><a href="#achivement">achivement</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div className="footer__socials">
-      <a href="https://www.linkedin.com/in/baskaranpirapanth/" target="_blank" rel="noreferrer" ><BsLinkedin /></a>
-      <a href="https://github.com/pirapanth" target="_blank" rel="noreferrer" ><FaGithub /></a>
-      <a href="mailto:pirapanthbaskaran@gmail.com" target="_blank" rel="noreferrer" ><FaEnvelope /></a>
-      </div>
-      <div className="footer__copyright">
-        <small>&copy; BaskaranPirapanth {getYear()}. All rights reserved.</small>
+    <footer className="footer">
+      <div className="container footer__container">
+        <a href="#home" className="footer__logo">
+          {PROFILE.name}
+        </a>
+
+        <ul className="permalinks">
+          <li>
+            <a href="#home">Home</a>
+          </li>
+          <li>
+            <a href="#about">About</a>
+          </li>
+          <li>
+            <a href="#experience">Experience</a>
+          </li>
+          <li>
+            <a href="#techskill">Skills</a>
+          </li>
+          <li>
+            <a href="#project">Projects</a>
+          </li>
+          <li>
+            <a href="#contact">Contact</a>
+          </li>
+        </ul>
+
+        <div className="footer__socials" aria-label="Social media">
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <BsLinkedin aria-hidden="true" />
+          </a>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithub aria-hidden="true" />
+          </a>
+          <a href={`mailto:${PROFILE.email}`} aria-label="Email">
+            <FaEnvelope aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="footer__copyright">
+          <small>&copy; {currentYear} {PROFILE.name}. All rights reserved.</small>
+        </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

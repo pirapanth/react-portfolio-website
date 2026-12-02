@@ -1,29 +1,28 @@
 import React from 'react';
-import Contact from './components/contact/Contact';
-import Techskill from './components/techskill/Techskill';
-import Softskill from './components/softskill/Softskill';
-import Footer from './components/footer/Footer';
+import Topbar from './components/topbar/Topbar';
 import Header from './components/header/Header';
 import About from './components/about/About';
+import Experience from './components/experience/Experience';
+import Techskill from './components/techskill/Techskill';
 import Project from './components/project/Project';
-/*import Achivement from './components/achivement/Achivement';*/
-import Topbar from './components/topbar/Topbar';
-
+import Contact from './components/contact/Contact';
+import Footer from './components/footer/Footer';
 
 const App = () => {
   return (
     <>
-      <Header />
       <Topbar />
-      <About />
-      <Techskill />
-      <Softskill />
-      <Project />
-      {/*<Achivement />*/}
-      <Contact />
+      <main>
+        <Header />
+        <About />
+        <Experience />
+        <Techskill />
+        <Project />
+        <Contact />
+      </main>
       <Footer />
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;

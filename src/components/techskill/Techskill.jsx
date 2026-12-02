@@ -1,127 +1,62 @@
 import React from 'react';
-import { BsFillPatchCheckFill } from 'react-icons/bs';
+import {
+  FiLayout,
+  FiServer,
+  FiDatabase,
+  FiCode,
+  FiTool,
+  FiMonitor,
+} from 'react-icons/fi';
+import { TECHNICAL_SKILLS } from '../../data/portfolioData';
 import './techskill.css';
 
-const techskill = () => {
+const CATEGORY_ICONS = {
+  frontend: FiLayout,
+  backend: FiServer,
+  databases: FiDatabase,
+  languages: FiCode,
+  devops: FiTool,
+  systems: FiMonitor,
+};
+
+const Techskill = () => {
   return (
-    <section id="techskill">
-      <h2>Technical Skills</h2>
-      <div className="container techskill__container">
-        <div className="techskill__left">
-          <h3>Programming Languages</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Java</h4>
-            </article>
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>HTML</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>CSS</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>JavaScript</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>PHP</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>C++</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Python</h4>
-            </article>
-          </div>
+    <section id="techskill" className="section">
+      <div className="container">
+        <div className="section__header">
+          <span className="section__eyebrow">Capabilities</span>
+          <h2 className="section__title">Technical Skills</h2>
+          <p className="section__subtitle">
+            Technologies, frameworks, databases, and engineering tools across my stack.
+          </p>
         </div>
-        <div className="techskill__right">
-          <h3>Frontend Frameworks</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>React.js</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Vue.js</h4>
-            </article>
-          </div>
-          <br />
-          <h3>Backend Frameworks</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Django</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Node.js</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Express.js</h4>
-            </article>
-          </div>
-        </div>
-        <div className="techskill__left">
-          <h3>Databases</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>MySQL</h4>
-            </article>
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>MongoDB</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>PostgreSQL</h4>
-            </article>
-          </div>
-          <br />
-          <h3>Testing Tools</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Selenium</h4>
-            </article>
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>TestNG</h4>
-            </article>
-          </div>
-        </div>
-        <div className="techskill__right">
-          <h3>Version Control</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Git/GitHub</h4>
-            </article>
-          </div>
-          <br />
-          <h3>Styling</h3>
-          <div className="techskill__content">
-          <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>SCSS</h4>
-            </article>
-            <article className="techskill__details">
-              <BsFillPatchCheckFill className="techskill__details-icon" />
-              <h4>Tailwind CSS</h4>
-            </article>
-          </div>
+
+        <div className="skills__grid">
+          {TECHNICAL_SKILLS.map((group) => {
+            const Icon = CATEGORY_ICONS[group.id] || FiCode;
+            return (
+              <article className="skills__card" key={group.id}>
+                <div className="skills__card-header">
+                  <span className="skills__card-icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <h3>{group.category}</h3>
+                </div>
+
+                <ul className="skills__list">
+                  {group.skills.map((skill) => (
+                    <li className="skills__item" key={skill}>
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default techskill
+export default Techskill;
